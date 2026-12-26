@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>NightWatch Security</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1>NIGHTWATCH</h1>
+        <p>SECURITY MONITORING SYSTEM</p>
+    </header>
+
+    <main>
+        <section class="status">
+            <span class="online"></span>
+            SYSTEM ONLINE
+        </section>
+
+        <section class="panel">
+            <h2>Security Overview</h2>
+            <div class="counter">
+                <strong>{{ total }}</strong>
+                <span>Recorded Events</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Record Security Event</h2>
+
+            <form action="/event" method="POST">
+                <label>Event Type</label>
+
+                <select name="event_type" required>
+                    <option value="SECURITY_TEST">
+                        Security Test
+                    </option>
+                    <option value="MOTION_DETECTED">
+                        Motion Detected
+                    </option>
+                    <option value="NETWORK_EVENT">
+                        Network Event
+                    </option>
+                </select>
+
+                <label>Description</label>
+
+                <input
+                    type="text"
+                    name="description"
+                    maxlength="150"
+                    placeholder="Contoh: Pengujian sistem"
+                    required
+                >
+
+                <button type="submit">
+                    RECORD EVENT
+                </button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Security Activity Logs</h2>
+
+            {% for event in events %}
+                <div class="event">
+                    <strong>{{ event.type }}</strong>
+                    <p>{{ event.description }}</p>
+                    <small>{{ event.time }}</small>
+                </div>
+            {% else %}
+                <p>Belum ada aktivitas.</p>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer>
+        NIGHTWATCH SECURITY SYSTEM v1.0
+    </footer>
+</body>
+</html>
+
